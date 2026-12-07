@@ -1,0 +1,127 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, position: 'relative' }}>
+
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#1E4FA8' }} />
+
+    <Box style={{ padding: '58px 60px 0 60px', height: '100%', flexDirection: 'column' }}>
+
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+            <Text style={{ fontSize: 13, color: '#6B7A8F', letterSpacing: 1.2 }}>LUMI MUSIC　·　项目汇报</Text>
+            <Text style={{ fontSize: 13, color: '#6B7A8F' }}>03</Text>
+        </Box>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#1A2230', marginTop: 10, letterSpacing: -0.3 }}>
+            六项技术栈：每项解决了什么问题
+        </Text>
+        <Box style={{ width: '100%', height: 1, background: '#D6DCE5', marginTop: 14 }} />
+
+        {/* 2×3 矩阵 */}
+        <Box style={{ flexDirection: 'column', gap: 14, marginTop: 22 }}>
+
+            {/* 第一行 */}
+            <Box style={{ flexDirection: 'row', gap: 14, height: 216 }}>
+
+                <Box style={{ flex: 1, background: '#F0F5FC', borderRadius: 8, padding: '18px 20px', borderTop: '3px solid #1E4FA8' }}>
+                    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                        <Box style={{ width: 26, height: 26, borderRadius: 5, background: '#1E4FA8', alignItems: 'center', justifyContent: 'center' }}>
+                            <Text style={{ fontSize: 14, color: '#FFFFFF', fontWeight: 'bold' }}>1</Text>
+                        </Box>
+                        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#1A2230' }}>Electron</Text>
+                    </Box>
+                    <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.55, marginTop: 12 }}>
+                        把 Chromium 浏览器内核和 Node.js 一起打包进应用，用网页技术写界面，同时能调用系统能力。
+                    </Text>
+                    <Text style={{ fontSize: 13, color: '#1E4FA8', marginTop: 10, fontWeight: 'bold' }}>
+                        作用：一套代码产出 Windows 桌面程序
+                    </Text>
+                </Box>
+
+                <Box style={{ flex: 1, background: '#F0F5FC', borderRadius: 8, padding: '18px 20px', borderTop: '3px solid #1E4FA8' }}>
+                    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                        <Box style={{ width: 26, height: 26, borderRadius: 5, background: '#1E4FA8', alignItems: 'center', justifyContent: 'center' }}>
+                            <Text style={{ fontSize: 14, color: '#FFFFFF', fontWeight: 'bold' }}>2</Text>
+                        </Box>
+                        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#1A2230' }}>Web Audio API</Text>
+                    </Box>
+                    <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.55, marginTop: 12 }}>
+                        浏览器内置的音频处理引擎，把音量、均衡器、滤波器当成节点连成一张图，实时处理声音。
+                    </Text>
+                    <Text style={{ fontSize: 13, color: '#1E4FA8', marginTop: 10, fontWeight: 'bold' }}>
+                        作用：10 段 EQ 与频谱可视化
+                    </Text>
+                </Box>
+
+                <Box style={{ flex: 1, background: '#F0F5FC', borderRadius: 8, padding: '18px 20px', borderTop: '3px solid #1E4FA8' }}>
+                    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                        <Box style={{ width: 26, height: 26, borderRadius: 5, background: '#1E4FA8', alignItems: 'center', justifyContent: 'center' }}>
+                            <Text style={{ fontSize: 14, color: '#FFFFFF', fontWeight: 'bold' }}>3</Text>
+                        </Box>
+                        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#1A2230' }}>ID3v2 解析</Text>
+                    </Box>
+                    <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.55, marginTop: 12 }}>
+                        MP3 文件头部按规范存着歌曲名、歌手、专辑和内嵌封面。直接按字节偏移读二进制，不依赖第三方库。
+                    </Text>
+                    <Text style={{ fontSize: 13, color: '#1E4FA8', marginTop: 10, fontWeight: 'bold' }}>
+                        作用：自动识别曲库信息与封面
+                    </Text>
+                </Box>
+            </Box>
+
+            {/* 第二行 */}
+            <Box style={{ flexDirection: 'row', gap: 14, height: 216 }}>
+
+                <Box style={{ flex: 1, background: '#F0F5FC', borderRadius: 8, padding: '18px 20px', borderTop: '3px solid #3D7BD9' }}>
+                    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                        <Box style={{ width: 26, height: 26, borderRadius: 5, background: '#3D7BD9', alignItems: 'center', justifyContent: 'center' }}>
+                            <Text style={{ fontSize: 14, color: '#FFFFFF', fontWeight: 'bold' }}>4</Text>
+                        </Box>
+                        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#1A2230' }}>LRC 时间轴</Text>
+                    </Box>
+                    <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.55, marginTop: 12 }}>
+                        歌词文件每行开头是 [分:秒.毫秒] 时间标记。解析成数组后按播放时间二分查找，定位当前该亮哪一行。
+                    </Text>
+                    <Text style={{ fontSize: 13, color: '#3D7BD9', marginTop: 10, fontWeight: 'bold' }}>
+                        作用：桌面歌词逐行滚动同步
+                    </Text>
+                </Box>
+
+                <Box style={{ flex: 1, background: '#F0F5FC', borderRadius: 8, padding: '18px 20px', borderTop: '3px solid #3D7BD9' }}>
+                    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                        <Box style={{ width: 26, height: 26, borderRadius: 5, background: '#3D7BD9', alignItems: 'center', justifyContent: 'center' }}>
+                            <Text style={{ fontSize: 14, color: '#FFFFFF', fontWeight: 'bold' }}>5</Text>
+                        </Box>
+                        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#1A2230' }}>IPC + contextBridge</Text>
+                    </Box>
+                    <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.55, marginTop: 12 }}>
+                        界面和系统层是两个进程，内存不共享。跨进程调用要发消息，并只暴露声明过的接口白名单。
+                    </Text>
+                    <Text style={{ fontSize: 13, color: '#3D7BD9', marginTop: 10, fontWeight: 'bold' }}>
+                        作用：界面能动系统又不越权
+                    </Text>
+                </Box>
+
+                <Box style={{ flex: 1, background: '#F0F5FC', borderRadius: 8, padding: '18px 20px', borderTop: '3px solid #3D7BD9' }}>
+                    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                        <Box style={{ width: 26, height: 26, borderRadius: 5, background: '#3D7BD9', alignItems: 'center', justifyContent: 'center' }}>
+                            <Text style={{ fontSize: 14, color: '#FFFFFF', fontWeight: 'bold' }}>6</Text>
+                        </Box>
+                        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#1A2230' }}>electron-builder</Text>
+                    </Box>
+                    <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.55, marginTop: 12 }}>
+                        把源码、运行时、资源按配置打进一个可执行文件，自动注入图标与版本信息，产出免安装包。
+                    </Text>
+                    <Text style={{ fontSize: 13, color: '#3D7BD9', marginTop: 10, fontWeight: 'bold' }}>
+                        作用：源码变成一个 70MB 的 exe
+                    </Text>
+                </Box>
+            </Box>
+
+        </Box>
+
+        {/* 结论条 */}
+        <Box style={{ marginTop: 16, background: '#1E4FA8', borderRadius: 6, padding: '12px 20px', flexDirection: 'row', alignItems: 'center' }}>
+            <Text style={{ fontSize: 15, color: '#FFFFFF', lineHeight: 1.4 }}>
+                这六项里，<b>前三项决定功能能不能做出来，后三项决定做出来是否可用</b>：Electron 解决平台能力，Web Audio 与 ID3 解决音频与内容，LRC、IPC、打包解决实际交付。
+            </Text>
+        </Box>
+
+    </Box>
+</Slide>

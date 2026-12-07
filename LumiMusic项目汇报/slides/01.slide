@@ -1,0 +1,48 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, position: 'relative' }}>
+
+    {/* 顶部主色带 + 细线 */}
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 10, background: '#1E4FA8' }} />
+    <Box style={{ position: 'absolute', top: 10, left: 0, width: 1280, height: 1, background: '#D6DCE5' }} />
+
+    {/* 左下角极淡装饰几何（不占安全区内容） */}
+    <Box style={{ position: 'absolute', bottom: 0, right: 0, width: 420, height: 240, background: '#F0F5FC', borderTopLeftRadius: 240 }} />
+
+    <Box style={{ padding: '72px 88px 0 88px', height: '100%', flexDirection: 'column', position: 'relative' }}>
+
+        {/* 页眉标识 */}
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Box style={{ width: 26, height: 26, background: '#1E4FA8', borderRadius: 6, alignItems: 'center', justifyContent: 'center' }}>
+                <Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold' }}>L</Text>
+            </Box>
+            <Text style={{ fontSize: 15, color: '#6B7A8F', letterSpacing: 1.5 }}>LUMI MUSIC　·　课程项目汇报</Text>
+        </Box>
+
+        {/* 中文主标题 */}
+        <Text style={{ fontSize: 62, fontWeight: 'bold', color: '#1A2230', marginTop: 54, lineHeight: 1.12 }}>
+            桌面音乐播放器的设计与实现
+        </Text>
+
+        {/* 英文长标题 */}
+        <Text style={{ fontSize: 26, color: '#1E4FA8', marginTop: 16, letterSpacing: 0.5, fontFamily: 'Georgia' }}>
+            Lumi Music: A Desktop Music Player Built with Electron
+        </Text>
+
+        {/* 主色细线 */}
+        <Box style={{ width: 116, height: 3, background: '#1E4FA8', marginTop: 26 }} />
+
+        {/* 副标 / 技术关键词 */}
+        <Text style={{ fontSize: 21, color: '#4A5568', marginTop: 24, lineHeight: 1.6 }}>
+            Electron 进程模型　·　Web Audio API 音频图　·　ID3v2 元信息解析　·　electron-builder 打包
+        </Text>
+
+        {/* 底部信息条 */}
+        <Box style={{ marginTop: 'auto', marginBottom: 74, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', borderTop: '1px solid #D6DCE5', paddingTop: 22 }}>
+            <Box style={{ flexDirection: 'column', gap: 6 }}>
+                <Text style={{ fontSize: 16, color: '#4A5568' }}>汇报人：__________　　指导教师：__________</Text>
+                <Text style={{ fontSize: 14, color: '#6B7A8F' }}>课程：__________　　专业班级：__________</Text>
+            </Box>
+            <Text style={{ fontSize: 14, color: '#6B7A8F' }}>2026 年 12 月</Text>
+        </Box>
+
+    </Box>
+</Slide>

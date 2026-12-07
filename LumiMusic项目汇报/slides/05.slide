@@ -1,0 +1,82 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, position: 'relative' }}>
+
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#1E4FA8' }} />
+
+    <Box style={{ padding: '58px 60px 0 60px', height: '100%', flexDirection: 'column' }}>
+
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+            <Text style={{ fontSize: 13, color: '#6B7A8F', letterSpacing: 1.2 }}>LUMI MUSIC　·　项目汇报</Text>
+            <Text style={{ fontSize: 13, color: '#6B7A8F' }}>05</Text>
+        </Box>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#1A2230', marginTop: 10, letterSpacing: -0.3 }}>
+            我学到的方法，以及还没做到的事
+        </Text>
+        <Box style={{ width: '100%', height: 1, background: '#D6DCE5', marginTop: 14 }} />
+
+        <Box style={{ flexDirection: 'row', gap: 24, marginTop: 26, height: 420 }}>
+
+            {/* 左：收获 */}
+            <Box style={{ flex: 1.15, flexDirection: 'column' }}>
+                <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+                    <Box style={{ width: 4, height: 18, background: '#1E4FA8', borderRadius: 2 }} />
+                    <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#1E4FA8' }}>三条可迁移的经验</Text>
+                </Box>
+
+                {[
+                    {
+                        t: '分层是为了约束权限，不只是为了好看',
+                        d: '把系统能力关在主进程、界面只走白名单接口，这个习惯换到任何前后端分离的项目都成立。',
+                    },
+                    {
+                        t: '学会照着规范读二进制',
+                        d: 'ID3v2 的帧结构、LRC 的时间标记都是有标准文档的。理解偏移量和长度字段之后，读一个陌生文件格式不再只能找现成库。',
+                    },
+                    {
+                        t: '验收必须在真实交付物上做',
+                        d: '开发界面一切正常不代表成品可用。asar 那三个坑只有跑 exe 才会暴露，这让我养成了"打包后自己先当用户用一遍"的习惯。',
+                    },
+                ].map((it, i) => (
+                    <Box key={i} style={{ background: '#F0F5FC', borderRadius: 8, padding: '12px 16px', marginBottom: 10, flexDirection: 'row', gap: 12 }}>
+                        <Text style={{ fontSize: 14.5, fontWeight: 'bold', color: '#1E4FA8', lineHeight: 1.3 }}>0{i + 1}</Text>
+                        <Box style={{ flex: 1 }}>
+                            <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#1A2230', lineHeight: 1.35 }}>{it.t}</Text>
+                            <Text style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.42, marginTop: 4 }}>{it.d}</Text>
+                        </Box>
+                    </Box>
+                ))}
+            </Box>
+
+            {/* 右：不足 */}
+            <Box style={{ flex: 1, flexDirection: 'column' }}>
+                <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+                    <Box style={{ width: 4, height: 18, background: '#6B7A8F', borderRadius: 2 }} />
+                    <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#4A5568' }}>已知不足与下一步</Text>
+                </Box>
+
+                <Box style={{ border: '1px solid #D6DCE5', borderRadius: 8, padding: '18px 20px', flex: 1 }}>
+                    {[
+                        { k: '音乐来源', v: '只有本地文件，未接入在线音乐接口' },
+                        { k: '均衡器', v: '固定 10 段，未做自定义频段保存' },
+                        { k: '歌词校对', v: '无手动偏移量调整，错位时无法修' },
+                        { k: '代码签名', v: '未购买证书，首次运行有系统提示' },
+                        { k: '体积优化', v: '70MB 偏大，可裁减无用运行时模块' },
+                    ].map((it, i) => (
+                        <Box key={i} style={{ flexDirection: 'row', gap: 12, paddingBottom: 13, marginBottom: 13, borderBottom: i === 4 ? 'none' : '1px solid #EEF2F7' }}>
+                            <Text style={{ fontSize: 14, color: '#6B7A8F', width: 62 }}>{it.k}</Text>
+                            <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.45, flex: 1 }}>{it.v}</Text>
+                        </Box>
+                    ))}
+                </Box>
+            </Box>
+
+        </Box>
+
+        {/* 收尾判断 */}
+        <Box style={{ marginTop: 'auto', marginBottom: 24, borderTop: '1px solid #D6DCE5', paddingTop: 18 }}>
+            <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.5 }}>
+                这个项目最实在的收获是：<b style={{ color: '#1E4FA8' }}>把"能跑"和"能交付"之间的差距看清了</b>，而这个差距，恰好全在打包之后暴露。
+            </Text>
+        </Box>
+
+    </Box>
+</Slide>

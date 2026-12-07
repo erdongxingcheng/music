@@ -1,0 +1,99 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, position: 'relative' }}>
+
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#1E4FA8' }} />
+
+    <Box style={{ padding: '58px 60px 0 60px', height: '100%', flexDirection: 'column' }}>
+
+        {/* 页眉 + 标题 */}
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+            <Text style={{ fontSize: 13, color: '#6B7A8F', letterSpacing: 1.2 }}>LUMI MUSIC　·　项目汇报</Text>
+            <Text style={{ fontSize: 13, color: '#6B7A8F' }}>02</Text>
+        </Box>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#1A2230', marginTop: 10, letterSpacing: -0.3 }}>
+            三进程架构：为什么是 Electron
+        </Text>
+        <Box style={{ width: '100%', height: 1, background: '#D6DCE5', marginTop: 14 }} />
+
+        {/* 主体：左架构图 + 右理由 */}
+        <Box style={{ flexDirection: 'row', gap: 40, marginTop: 26, height: 400 }}>
+
+            {/* 左：三层架构 SVG */}
+            <Box style={{ width: 560, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 15, color: '#6B7A8F', marginBottom: 10 }}>进程职责划分</Text>
+                <Box style={{ width: '100%', height: 355, background: '#F7F9FC', borderRadius: 8, border: '1px solid #E8EFF8', padding: 18 }}>
+                    <svg width="100%" height="100%" viewBox="0 0 520 320">
+                        {/* 渲染层 */}
+                        <rect x="20" y="8" width="480" height="86" rx="6" fill="#E8EFF8" stroke="#1E4FA8" strokeWidth="1.2" />
+                        <text x="38" y="34" fontSize="16" fontWeight="bold" fill="#1E4FA8">渲染进程 × 2　界面层</text>
+                        <text x="38" y="58" fontSize="13" fill="#4A5568">主窗口 ui.js / 桌面歌词悬浮窗 lyrics.html</text>
+                        <text x="38" y="78" fontSize="12" fill="#6B7A8F">DOM 渲染 · 事件响应 · 无系统权限</text>
+
+                        {/* 双向箭头 1 */}
+                        <line x1="260" y1="98" x2="260" y2="126" stroke="#3D7BD9" strokeWidth="1.5" />
+                        <polygon points="260,132 255,122 265,122" fill="#3D7BD9" />
+                        <polygon points="260,92 255,102 265,102" fill="#3D7BD9" />
+                        <text x="272" y="117" fontSize="11" fill="#3D7BD9">IPC 消息</text>
+
+                        {/* 桥接层 */}
+                        <rect x="20" y="136" width="480" height="62" rx="6" fill="#FFFFFF" stroke="#3D7BD9" strokeWidth="1.2" strokeDasharray="4 3" />
+                        <text x="38" y="162" fontSize="15" fontWeight="bold" fill="#3D7BD9">preload.js　安全桥接层</text>
+                        <text x="38" y="184" fontSize="12" fill="#4A5568">contextBridge 只暴露白名单接口　·　隔绝 Node 权限</text>
+
+                        {/* 双向箭头 2 */}
+                        <line x1="260" y1="202" x2="260" y2="230" stroke="#1E4FA8" strokeWidth="1.5" />
+                        <polygon points="260,236 255,226 265,226" fill="#1E4FA8" />
+                        <polygon points="260,196 255,206 265,206" fill="#1E4FA8" />
+                        <text x="272" y="221" fontSize="11" fill="#1E4FA8">invoke / send</text>
+
+                        {/* 主进程 */}
+                        <rect x="20" y="240" width="480" height="72" rx="6" fill="#1E4FA8" />
+                        <text x="38" y="266" fontSize="16" fontWeight="bold" fill="#FFFFFF">主进程　main.js　系统层</text>
+                        <text x="38" y="290" fontSize="12" fill="#CFDDF5">窗口 / 系统托盘 / 任务栏按钮 / 全局热键 / 文件扫描 / 标签解析</text>
+                    </svg>
+                </Box>
+            </Box>
+
+            {/* 右：选型理由 */}
+            <Box style={{ flex: 1, flexDirection: 'column' }}>
+
+                <Box style={{ background: '#F0F5FC', borderRadius: 8, padding: '16px 20px', marginBottom: 14 }}>
+                    <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#1E4FA8' }}>需求驱动的选型</Text>
+                    <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.55, marginTop: 8 }}>
+                        纯网页做不了<b>系统托盘、全局热键、任务栏缩略图按钮</b>。这类能力必须由拥有操作系统权限的原生进程提供，因此选用 Electron 作为外壳。
+                    </Text>
+                </Box>
+
+                <Box style={{ border: '1px solid #D6DCE5', borderRadius: 8, padding: '16px 20px', flex: 1 }}>
+                    <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#1A2230' }}>进程为什么要拆开</Text>
+                    <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.6, marginTop: 8 }}>
+                        界面代码直接拿系统权限，一旦有漏洞，攻击面就是整个磁盘。拆成三层后，渲染进程只能通过 preload 的<b>白名单接口</b>提请求，主进程再校验执行。权限收窄了，代码边界也更清楚。
+                    </Text>
+                </Box>
+
+            </Box>
+        </Box>
+
+        {/* 关键数据锚点 */}
+        <Box style={{ flexDirection: 'row', gap: 0, marginTop: 26, height: 86, borderTop: '1px solid #D6DCE5', paddingTop: 18 }}>
+            {[
+                { n: '12', u: ' 个源文件', d: '主进程 / 桥接 / 渲染层分离' },
+                { n: '1626', u: ' 行代码', d: '其中 JS 逻辑 1207 行' },
+                { n: '70', u: ' MB', d: '单文件免安装 exe' },
+                { n: '31.7', u: ' 版本', d: 'Electron 运行时' },
+            ].map((it, i) => (
+                <Box key={i} style={{ flex: 1, flexDirection: 'column', paddingLeft: i === 0 ? 0 : 24, borderLeft: i === 0 ? 'none' : '1px solid #E8EFF8' }}>
+                    <Box style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
+                        <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#1E4FA8', lineHeight: 1 }}>{it.n}</Text>
+                        <Text style={{ fontSize: 13, color: '#4A5568', marginLeft: 3, marginBottom: 2 }}>{it.u}</Text>
+                    </Box>
+                    <Text style={{ fontSize: 12.5, color: '#6B7A8F', marginTop: 7 }}>{it.d}</Text>
+                </Box>
+            ))}
+        </Box>
+
+        {/* 页脚 */}
+        <Text style={{ fontSize: 12, color: '#6B7A8F', marginTop: 'auto', marginBottom: 20 }}>
+            数据来源：项目源码统计（wc -l 统计 12 个源文件）与 electron-builder 打包产物
+        </Text>
+    </Box>
+</Slide>

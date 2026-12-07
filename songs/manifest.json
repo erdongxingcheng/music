@@ -1,0 +1,52 @@
+[
+  {
+    "file": "01_morning_glow.mp3",
+    "title": "晨光微醺",
+    "artist": "林夕白",
+    "album": "城市夜行",
+    "genre": "Lo-Fi",
+    "year": 2023,
+    "duration": 25.6,
+    "cover": "songs/covers/01_morning_glow.png"
+  },
+  {
+    "file": "02_neon_drive.mp3",
+    "title": "霓虹疾驰",
+    "artist": "电幻少年",
+    "album": "夜行列车",
+    "genre": "Synthwave",
+    "year": 2024,
+    "duration": 18.1,
+    "cover": "songs/covers/02_neon_drive.png"
+  },
+  {
+    "file": "03_mountain_stream.mp3",
+    "title": "山涧清音",
+    "artist": "自然之声",
+    "album": "静谧",
+    "genre": "Ambient",
+    "year": 2022,
+    "duration": 25.8,
+    "cover": "songs/covers/03_mountain_stream.png"
+  },
+  {
+    "file": "04_city_pulse.mp3",
+    "title": "都市脉动",
+    "artist": "蓝调诊所",
+    "album": "午夜电台",
+    "genre": "Jazz",
+    "year": 2021,
+    "duration": 17.0,
+    "cover": "songs/covers/04_city_pulse.png"
+  },
+  {
+    "file": "05_morning_glow.wav",
+    "title": "晨光微醺（WAV）",
+    "artist": "林夕白",
+    "album": "城市夜行",
+    "genre": "Ambient",
+    "year": 2026,
+    "duration": 12.0,
+    "cover": "songs/covers/01_morning_glow.png"
+  }
+]

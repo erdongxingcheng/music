@@ -1,0 +1,31 @@
+# 依赖
+node_modules/
+package-lock.json
+
+# 构建产物
+dist/
+dist_build.log
+*.exe
+*.asar
+
+# 个人音乐文件夹（不随仓库分发）
+歌曲存放/
+
+# 交付包里的 exe（70MB，GitHub 单文件上限 100MB 但仓库不宜放二进制）
+实验三交付/*.exe
+# 交付包里的源码副本（仓库根目录已是完整源码，避免重复）
+实验三交付/源码/
+
+# 缓存与临时文件
+.cache/
+.slidep/
+.tmp_api/
+.workbuddy/
+*.log
+test-results.json
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

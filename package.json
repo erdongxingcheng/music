@@ -1,0 +1,35 @@
+{
+  "name": "lumi-music",
+  "version": "1.0.0",
+  "description": "Lumi 桌面音乐播放器 - 本地音乐库 / 迷你模式 / 桌面歌词 / EQ / 频谱可视化",
+  "main": "main.js",
+  "author": "Lumi",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.lumi.music",
+    "productName": "Lumi Music",
+    "copyright": "Copyright © 2026 Lumi",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "**/*",
+      "!tools/**",
+      "!*.log"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "assets/icon.ico",
+      "sign": null
+    }
+  }
+}

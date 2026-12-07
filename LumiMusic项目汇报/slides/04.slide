@@ -1,0 +1,85 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, position: 'relative' }}>
+
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#1E4FA8' }} />
+
+    <Box style={{ padding: '58px 60px 0 60px', height: '100%', flexDirection: 'column' }}>
+
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+            <Text style={{ fontSize: 13, color: '#6B7A8F', letterSpacing: 1.2 }}>LUMI MUSIC　·　项目汇报</Text>
+            <Text style={{ fontSize: 13, color: '#6B7A8F' }}>04</Text>
+        </Box>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#1A2230', marginTop: 10, letterSpacing: -0.3 }}>
+            三个真实故障：开发正常，打包必崩
+        </Text>
+        <Box style={{ width: '100%', height: 1, background: '#D6DCE5', marginTop: 14 }} />
+
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 14 }}>
+            共性问题：<b>开发时读的是磁盘真实文件，打包后文件被塞进 app.asar 压缩包</b>，路径依旧存在但读取方式变了。三条故障都源于这一点。
+        </Text>
+
+        {/* 三条故障 */}
+        <Box style={{ flexDirection: 'column', gap: 12, marginTop: 16 }}>
+
+            {[
+                {
+                    no: '01',
+                    title: '托盘图标加载失败，窗口永远不出现',
+                    sym: '双击 exe 后进程在跑、界面不出来',
+                    cause: 'new Tray(asar内图标) 抛异常，而建托盘的代码排在建窗口之前且无 try/catch，异常中断了后续窗口创建',
+                    fix: '图标外置到 resources 目录；托盘创建加异常兜底并后置；窗口加 did-finish-load 兜底显示',
+                },
+                {
+                    no: '02',
+                    title: '内置歌曲能列出但播不出声',
+                    sym: '列表显示 4 首，双击进度条不动',
+                    cause: '音频文件在 asar 内，音频解码由独立进程执行，它只认真实文件系统路径，读不到压缩包内部',
+                    fix: 'extraResources 把 songs 目录复制到包外；主进程按 process.resourcesPath 拼真实路径',
+                },
+                {
+                    no: '03',
+                    title: '双击五次，开了五份程序',
+                    sym: '任务管理器里堆了 20 个进程',
+                    cause: '未做单实例检测，每次启动都新建一个完整应用实例，托盘图标与热键互相抢占',
+                    fix: 'requestSingleInstanceLock 加锁；第二次启动只唤起已有窗口并聚焦',
+                },
+            ].map((it, i) => (
+                <Box key={i} style={{ flexDirection: 'row', gap: 16, background: i === 0 ? '#F0F5FC' : '#FAFBFD', borderRadius: 8, padding: '14px 18px', border: '1px solid #E8EFF8' }}>
+
+                    {/* 编号 */}
+                    <Box style={{ width: 42, flexDirection: 'column', alignItems: 'center', paddingTop: 2 }}>
+                        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1E4FA8', lineHeight: 1 }}>{it.no}</Text>
+                    </Box>
+
+                    {/* 主内容 */}
+                    <Box style={{ flex: 1, flexDirection: 'column' }}>
+                        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1A2230' }}>{it.title}</Text>
+
+                        <Box style={{ flexDirection: 'row', gap: 24, marginTop: 9 }}>
+                            <Box style={{ flex: 1 }}>
+                                <Text style={{ fontSize: 12.5, color: '#D9534F', fontWeight: 'bold', letterSpacing: 0.5 }}>现象</Text>
+                                <Text style={{ fontSize: 13.5, color: '#4A5568', lineHeight: 1.45, marginTop: 3 }}>{it.sym}</Text>
+                            </Box>
+                            <Box style={{ flex: 1.5 }}>
+                                <Text style={{ fontSize: 12.5, color: '#1E4FA8', fontWeight: 'bold', letterSpacing: 0.5 }}>根因</Text>
+                                <Text style={{ fontSize: 13.5, color: '#4A5568', lineHeight: 1.45, marginTop: 3 }}>{it.cause}</Text>
+                            </Box>
+                            <Box style={{ flex: 1.4 }}>
+                                <Text style={{ fontSize: 12.5, color: '#2E7D5B', fontWeight: 'bold', letterSpacing: 0.5 }}>修复</Text>
+                                <Text style={{ fontSize: 13.5, color: '#4A5568', lineHeight: 1.45, marginTop: 3 }}>{it.fix}</Text>
+                            </Box>
+                        </Box>
+                    </Box>
+                </Box>
+            ))}
+
+        </Box>
+
+        {/* 结论条 */}
+        <Box style={{ marginTop: 14, background: '#1E4FA8', borderRadius: 6, padding: '12px 20px' }}>
+            <Text style={{ fontSize: 15, color: '#FFFFFF', lineHeight: 1.45 }}>
+                这三条都是<b>只有打包成 exe 之后才会暴露</b>的问题。开发模式下一切正常，所以必须在真机上跑成品验证，不能只看开发界面。
+            </Text>
+        </Box>
+
+    </Box>
+</Slide>

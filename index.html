@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lumi Music · 桌面音乐播放器</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-dark">
+<div id="app">
+  <!-- 自定义标题栏 -->
+  <header class="titlebar" id="titlebar">
+    <div class="tb-drag" id="tbDrag"></div>
+    <div class="tb-brand">🎵 Lumi Music</div>
+    <div class="tb-actions">
+      <span id="stateBadge" class="state-badge" data-state="idle" title="当前播放器状态">空闲</span>
+      <button class="tb-btn" id="btnTheme" title="切换主题">🌓</button>
+      <button class="tb-btn" id="btnSettings" title="设置">⚙</button>
+      <button class="tb-btn" id="btnMin" title="最小化">—</button>
+      <button class="tb-btn" id="btnMax" title="最大化">▢</button>
+      <button class="tb-btn" id="btnClose" title="关闭到托盘">✕</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- 侧边栏 -->
+    <aside class="sidebar">
+      <div class="sb-actions">
+        <button id="btnAddFolder" class="sb-btn">＋ 文件夹</button>
+        <button id="btnAddFiles" class="sb-btn">＋ 文件</button>
+        <button id="btnScanDefault" class="sb-btn ghost">内置歌曲</button>
+      </div>
+      <nav class="nav">
+        <div class="nav-item active" data-view="library">♫ 音乐库 <span class="badge" id="libCount">0</span></div>
+        <div class="nav-sep"><span>歌单</span><button id="btnNewPlaylist" title="新建歌单">＋</button></div>
+        <div id="playlistList" class="playlist-list"></div>
+        <div class="nav-item" data-view="blacklist">⛔ 黑名单 <span class="badge" id="blCount">0</span></div>
+      </nav>
+    </aside>
+
+    <!-- 主内容 -->
+    <main class="content">
+      <div class="content-header">
+        <h2 id="viewTitle">音乐库</h2>
+        <input id="search" placeholder="搜索歌曲 / 歌手 / 专辑…" />
+      </div>
+      <div class="track-table">
+        <div class="track-head">
+          <span class="c-idx">#</span><span class="c-cover"></span>
+          <span class="c-title">标题</span><span class="c-artist">歌手</span>
+          <span class="c-album">专辑</span><span class="c-dur">时长</span><span class="c-act"></span>
+        </div>
+        <div class="track-body" id="trackBody"></div>
+        <div class="empty-hint" id="emptyHint">还没有歌曲，点击左侧「＋ 文件夹」导入你的音乐，或点「内置歌曲」体验。</div>
+      </div>
+    </main>
+
+    <!-- 右侧：封面 + 可视化 + 歌词 -->
+    <section class="right-panel" id="rightPanel">
+      <div class="np-cover"><img id="npCover" alt="cover" /></div>
+      <canvas id="viz" class="viz"></canvas>
+      <div class="lyrics-panel">
+        <div class="lp-title">歌词</div>
+        <div id="lyricsBox" class="lyrics-box"><div class="lyric-line center">暂无歌词</div></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 底部播放控制条 -->
+  <footer class="playbar">
+    <div class="pb-left">
+      <img id="pbCover" class="pb-cover" alt="" />
+      <div class="pb-meta"><div id="pbTitle">未播放</div><div id="pbArtist"></div></div>
+    </div>
+    <div class="pb-center">
+      <div class="pb-controls">
+        <button id="btnMode" class="ctrl" title="播放模式">列表循环</button>
+        <button id="btnPrev" class="ctrl">⏮</button>
+        <button id="btnPlay" class="play-btn">▶</button>
+        <button id="btnNext" class="ctrl">⏭</button>
+        <button id="btnLyrics" class="ctrl" title="桌面歌词">词</button>
+      </div>
+      <div class="pb-progress">
+        <span id="curTime">0:00</span>
+        <input id="seek" type="range" min="0" max="1000" value="0" />
+        <span id="durTime">0:00</span>
+      </div>
+    </div>
+    <div class="pb-right">
+      <button id="btnEq" class="ctrl" title="均衡器 EQ">EQ</button>
+      <button id="btnViz" class="ctrl" title="频谱可视化">谱</button>
+      <button id="btnMini" class="ctrl" title="迷你模式">小窗</button>
+      <button id="btnPin" class="ctrl" title="窗口置顶">📌</button>
+      <div class="vol">
+        <button id="btnMute" class="ctrl">🔊</button>
+        <input id="vol" type="range" min="0" max="100" value="80" />
+      </div>
+    </div>
+  </footer>
+
+  <!-- 迷你模式悬浮窗 -->
+  <div id="miniPlayer" class="mini-player hidden">
+    <img id="miniCover" class="mini-cover" alt="" />
+    <div class="mini-meta"><div id="miniTitle">未播放</div><div id="miniArtist"></div></div>
+    <div class="mini-progress"><input id="miniSeek" type="range" min="0" max="1000" value="0" /></div>
+    <div class="mini-controls">
+      <button id="mPrev">⏮</button><button id="mPlay">▶</button><button id="mNext">⏭</button><button id="mExpand" title="退出小窗">⤢</button>
+    </div>
+  </div>
+</div>
+
+<!-- EQ 面板 -->
+<div id="eqPanel" class="panel hidden">
+  <div class="panel-head"><span>均衡器 EQ</span><button class="x" data-close="eqPanel">✕</button></div>
+  <label class="row"><input type="checkbox" id="eqEnable" /> 启用均衡器</label>
+  <div class="eq-presets">
+    <button data-preset="none">关闭</button><button data-preset="rock">摇滚</button>
+    <button data-preset="pop">流行</button><button data-preset="classic">古典</button>
+    <button data-preset="bass">重低音</button><button data-preset="vocal">人声</button>
+  </div>
+  <div class="eq-sliders" id="eqSliders"></div>
+</div>
+
+<!-- 设置面板 -->
+<div id="settingsPanel" class="panel hidden">
+  <div class="panel-head"><span>设置</span><button class="x" data-close="settingsPanel">✕</button></div>
+  <div class="set-group">
+    <h4>外观</h4>
+    <label class="row">主题
+      <select id="setTheme"><option value="dark">暗色</option><option value="light">亮色</option></select>
+    </label>
+    <label class="row">主题色 <input type="color" id="setAccent" value="#7c6cff" /></label>
+  </div>
+  <div class="set-group">
+    <h4>桌面歌词</h4>
+    <label class="row"><input type="checkbox" id="setLyricsDefault" /> 启动时显示桌面歌词</label>
+    <label class="row">字号 <input type="range" id="setLyricsSize" min="16" max="64" value="28" /> <span id="lyricsSizeVal">28</span></label>
+    <label class="row">颜色 <input type="color" id="setLyricsColor" value="#ffffff" /></label>
+    <label class="row">透明度 <input type="range" id="setLyricsOpacity" min="30" max="100" value="90" /> <span id="lyricsOpacityVal">90</span></label>
+  </div>
+  <div class="set-group">
+    <h4>全局快捷键</h4>
+    <div class="hint">格式如 Ctrl+Alt+P（修改后点击「应用」）</div>
+    <label class="row">播放/暂停 <input id="hkPlay" value="MediaPlayPause" /></label>
+    <label class="row">上一首 <input id="hkPrev" value="MediaPreviousTrack" /></label>
+    <label class="row">下一首 <input id="hkNext" value="MediaNextTrack" /></label>
+    <label class="row">音量+ <input id="hkVolUp" value="CommandOrControl+Alt+Up" /></label>
+    <label class="row">音量- <input id="hkVolDown" value="CommandOrControl+Alt+Down" /></label>
+    <button id="btnApplyShortcuts" class="sb-btn">应用快捷键</button>
+  </div>
+  <div class="set-group">
+    <h4>音频输出设备</h4>
+    <label class="row">输出设备
+      <select id="setDevice"><option value="">系统默认</option></select>
+    </label>
+    <button id="btnRefreshDevices" class="sb-btn ghost">刷新设备列表</button>
+  </div>
+  <div class="set-group">
+    <h4>其他</h4>
+    <label class="row"><input type="checkbox" id="setCloseToTray" checked /> 关闭窗口时最小化到托盘</label>
+    <button id="btnRescan" class="sb-btn ghost">重新扫描音乐库</button>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<!-- 日志面板（Ctrl+L 打开，用于演示异常处理与状态追踪） -->
+<div id="logPanel" class="panel log-panel hidden">
+  <div class="panel-head">
+    <span>运行日志</span>
+    <button class="x" data-close="logPanel">✕</button>
+  </div>
+  <div class="log-hint">格式：时间 级别 事件 详情　|　Ctrl+L 开关</div>
+  <div id="logBox" class="log-box"></div>
+  <div class="log-actions">
+    <button id="btnCopyLog" class="sb-btn ghost">复制全部</button>
+    <button id="btnClearLog" class="sb-btn ghost">清空</button>
+  </div>
+</div>
+
+<!-- ============ MVC 分层脚本 ============ -->
+<!-- Model 层：只含数据与状态，无 DOM 依赖 -->
+<script src="src/model/store.js"></script>
+<script src="src/model/logger.js"></script>
+<script src="src/model/player-state.js"></script>
+<script src="src/model/audio-engine.js"></script>
+<script src="src/model/playlist.js"></script>
+<script src="src/model/library.js"></script>
+<script src="src/model/lyrics.js"></script>
+
+<!-- View 层：只含呈现，无业务判断 -->
+<script src="src/view/player-view.js"></script>
+
+<!-- Controller 层：事件绑定与业务编排 -->
+<script src="src/controller/player-controller.js"></script>
+<script src="src/controller/app-controller.js"></script>
+</body>
+</html>
