@@ -23,7 +23,7 @@
 
 | 字段 | 填什么 |
 |---|---|
-| 源码仓库链接 | 没建仓库就填：`本地开发，未上传远程仓库` |
+| 源码仓库链接 | `https://github.com/erdongxingcheng/music`（已推送，直接填这个） |
 | 可执行文件 | `Lumi Music.exe`（70MB，双击即用） |
 | 音频素材说明 | 内置 5 首，均为脚本合成的原创音频，无版权问题。MP3 ×4 + WAV ×1，满足两种格式要求。 |
 
@@ -44,7 +44,16 @@
 
 双击 `Lumi Music.exe`。Windows 可能提示"未知发布者"（没做代码签名），点「更多信息」→「仍要运行」。
 
-源码运行：`cd 源码 && npm install && npm start`
+从仓库克隆后跑源码：
+
+```bash
+git clone https://github.com/erdongxingcheng/music.git
+cd music
+npm install
+npm start
+```
+
+仓库里没有 node_modules，`npm install` 会自己装。音频素材在 `songs/`，已经一起提交了。
 
 ## 四、报告内容对照
 
@@ -71,15 +80,32 @@
 
 这三个问题有个共同点可以强调：都不会让程序崩溃，表面看能用但数据是错的，比直接报错难查。要不是特意在干净机器上测，交上去都不知道。
 
-## 六、可选：建 Git 仓库
+## 六、仓库信息
+
+仓库已经建好并推送完成：
+
+- 地址：https://github.com/erdongxingcheng/music
+- 分支：`main`
+- 提交：`6304ae3` 实验三 桌面音频播放器：MVC 重构、状态机、异常处理与打包
+- 文件数：64 个，共 5370 行
+
+仓库里包含完整源码、5 首音频素材、LRC 歌词、封面、打包配置和测试脚本。
+
+**已经排除的内容**（避免仓库臃肿）：
+
+| 排除项 | 原因 |
+|---|---|
+| `node_modules/` | 475MB，`npm install` 可重建 |
+| `dist/` | 333MB 构建产物 |
+| `歌曲存放/` | 49MB 个人音乐，不随仓库分发 |
+| `实验三交付/*.exe` | 70MB 二进制，不适合放 Git |
+| `实验三交付/源码/` | 与仓库根目录内容重复 |
+| `.cache/ .slidep/ .tmp_api/ .workbuddy/` | 临时文件 |
+
+如果之后改了代码要再推：
 
 ```bash
-cd 源码
-git init
 git add .
-git commit -m "实验三：桌面音频播放器 MVC 实现"
-git remote add origin <你的仓库地址>
-git push -u origin main
+git commit -m "说明改了什么"
+git push
 ```
-
-源码目录已排除 node_modules，可以直接提交。
